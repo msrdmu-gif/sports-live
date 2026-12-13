@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>Sports Live | 全球運動直播</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,"Noto Sans TC",sans-serif}
+header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#101827;border-bottom:1px solid #263247}
+.logo{font-size:23px;font-weight:900;color:#39d98a}
+.logo span{color:white}
+nav a{color:#c6d0df;text-decoration:none;margin-left:22px;font-size:14px}
+.container{max-width:1200px;margin:auto;padding:25px 5%}
+.hero{padding:45px 30px;border-radius:18px;background:linear-gradient(110deg,#152d43,#102018);border:1px solid #29465a}
+.tag{color:#39d98a;font-size:13px;font-weight:bold}
+h1{font-size:38px;margin:15px 0}
+.hero p{color:#bdc8d6;line-height:1.8}
+.search{width:100%;padding:15px;background:#131e30;border:1px solid #34435a;border-radius:10px;color:white;margin:25px 0;font-size:16px}
+h2{font-size:21px;margin:30px 0 18px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category{padding:19px 8px;text-align:center;background:#131e30;border:1px solid #26364c;border-radius:12px;cursor:pointer;color:white;font-size:15px}
+.category.active,.category:hover{border-color:#39d98a;background:#17362e}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#131e30;border:1px solid #29374b;border-radius:13px;overflow:hidden}
+.cardtop{height:125px;background:linear-gradient(135deg,#1b3d50,#152333);display:flex;align-items:center;justify-content:center;font-size:48px}
+.cardbody{padding:16px}
+.cardbody h3{font-size:16px;margin:0 0 10px}
+.muted{font-size:13px;color:#9baabe}
+.live{color:#ff6464;font-size:12px;font-weight:bold}
+.btn{display:block;text-align:center;background:#28bd79;color:#07150e;text-decoration:none;font-weight:bold;padding:11px;border-radius:8px;margin-top:15px}
+.btn:hover{background:#45e69a}
+.schedule{background:#131e30;border:1px solid #29374b;border-radius:12px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+footer{text-align:center;padding:35px;color:#77869b;font-size:13px;border-top:1px solid #263247;margin-top:45px}
+@media(max-width:650px){
+ header{padding:0 15px}nav a{margin-left:10px;font-size:12px}
+ h1{font-size:29px}.container{padding:20px 15px}
+ .cards{grid-template-columns:1fr}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:30px 20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SPORTS <span>LIVE</span></div>
+ <nav>
+  <a href="#home">首頁</a>
+  <a href="#live">直播</a>
+  <a href="#sports">運動</a>
+  <a href="#schedule">賽程</a>
+ </nav>
+</header>
+
+<main class="container" id="home">
+
+<section class="hero">
+ <div class="tag">● SPORTS LIVE PLATFORM</div>
+ <h1>全球運動世界<br>盡在 Sports Live</h1>
+ <p>足球・籃球・網球・冰球<br>
+ 一個平台，掌握你喜愛的運動賽事。</p>
+</section>
+
+<input class="search" id="search" placeholder="🔍 搜尋運動、球隊或賽事..." oninput="filterCards()">
+
+<h2 id="sports">選擇運動項目</h2>
+<div class="categories">
+ <button class="category active" onclick="choose('all',this)">🌍 全部</button>
+ <button class="category" onclick="choose('足球',this)">⚽ 足球</button>
+ <button class="category" onclick="choose('籃球',this)">🏀 籃球</button>
+ <button class="category" onclick="choose('網球',this)">🎾 網球</button>
+ <button class="category" onclick="choose('冰球',this)">🏒 冰球</button>
+</div>
+
+<h2 id="live">直播頻道</h2>
+<div class="cards" id="cards">
+
+<div class="card" data-sport="足球">
+ <div class="cardtop">⚽</div>
+ <div class="cardbody">
+  <div class="live">● LIVE CHANNEL</div>
+  <h3>足球直播頻道</h3>
+  <div class="muted">Football Live</div>
+  <a class="btn" href="#player" onclick="openPlayer('足球直播頻道')">進入頻道</a>
+ </div>
+</div>
+
+<div class="card" data-sport="籃球">
+ <div class="cardtop">🏀</div>
+ <div class="cardbody">
+  <div class="live">● LIVE CHANNEL</div>
+  <h3>籃球直播頻道</h3>
+  <div class="muted">Basketball Live</div>
+  <a class="btn" href="#player" onclick="openPlayer('籃球直播頻道')">進入頻道</a>
+ </div>
+</div>
+
+<div class="card" data-sport="網球">
+ <div class="cardtop">🎾</div>
+ <div class="cardbody">
+  <div class="live">● LIVE CHANNEL</div>
+  <h3>網球直播頻道</h3>
+  <div class="muted">Tennis Live</div>
+  <a class="btn" href="#player" onclick="openPlayer('網球直播頻道')">進入頻道</a>
+ </div>
+</div>
+
+<div class="card" data-sport="冰球">
+ <div class="cardtop">🏒</div>
+ <div class="cardbody">
+  <div class="live">● LIVE CHANNEL</div>
+  <h3>冰球直播頻道</h3>
+  <div class="muted">Ice Hockey Live</div>
+  <a class="btn" href="#player" onclick="openPlayer('冰球直播頻道')">進入頻道</a>
+ </div>
+</div>
+
+</div>
+
+<section id="player">
+ <h2>📺 播放區域</h2>
+ <div style="background:#000;border:1px solid #34435a;border-radius:12px;padding:45px 15px;text-align:center">
+  <div style="font-size:42px">▶</div>
+  <h3 id="playerTitle">Sports Live Player</h3>
+  <p class="muted">請等待管理員接入合法直播訊號。</p>
+ </div>
+</section>
+
+<h2 id="schedule">📅 賽事資訊</h2>
+<div class="schedule">
+ <div><strong>⚽ 足球</strong><br><span class="muted">賽事資訊待更新</span></div>
+ <span class="muted">即將推出</span>
+</div>
+<div class="schedule">
+ <div><strong>🏀 籃球</strong><br><span class="muted">賽事資訊待更新</span></div>
+ <span class="muted">即將推出</span>
+</div>
+<div class="schedule">
+ <div><strong>🏒 冰球</strong><br><span class="muted">賽事資訊待更新</span></div>
+ <span class="muted">即將推出</span>
+</div>
+
+</main>
+
+<footer>
+ <div class="logo">SPORTS LIVE</div>
+ <p>你的專屬運動直播平台</p>
+ © 2026 Sports Live. All Rights Reserved.
+</footer>
+
+<script>
+let currentSport='all';
+
+function choose(sport,button){
+ currentSport=sport;
+ document.querySelectorAll('.category').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ filterCards();
+}
+
+function filterCards(){
+ const keyword=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.card').forEach(card=>{
+  const sport=card.dataset.sport;
+  const matchSport=currentSport==='all'||sport===currentSport;
+  const matchText=card.innerText.toLowerCase().includes(keyword);
+  card.style.display=matchSport&&matchText?'':'none';
+ });
+}
+
+function openPlayer(name){
+ document.getElementById('playerTitle').innerText=name;
+}
+</script>
+
+</body>
+</html>
